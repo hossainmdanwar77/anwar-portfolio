@@ -310,7 +310,7 @@ body.modal-open{overflow:hidden}
 .skill .ic{width:42px;height:42px;border-radius:12px;margin-bottom:12px}
 .skill .ic svg{width:21px;height:21px}
 /* contact banner — inspired by the reference image */
-.contact-banner{border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#1E40AF 0%,#2563EB 45%,#0E7490 100%);color:#fff;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;margin-bottom:56px;box-shadow:0 28px 56px rgba(37,99,235,.30)}
+.contact-banner{border-radius:30px;overflow:hidden;background:linear-gradient(120deg,#1E40AF 0%,#2563EB 45%,#0E7490 100%);color:#fff;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;margin-bottom:32px;box-shadow:0 28px 56px rgba(37,99,235,.30)}
 .contact-banner .cb-text{padding:52px 20px 52px 52px}
 .contact-banner h2{font-size:clamp(2.5rem,6vw,4.4rem);font-weight:800;letter-spacing:-.04em;line-height:.95}
 .contact-banner p{font-weight:700;opacity:.92;max-width:380px}
@@ -1360,8 +1360,6 @@ document.getElementById('year').textContent = new Date().getFullYear();
       gsap.registerPlugin(ScrollTrigger);
       gsap.to('.hero-shapes', {yPercent:14, opacity:.45, ease:'none',
         scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
-      gsap.from('.contact-banner', {y:36, opacity:0, duration:.9, ease:'power3.out',
-        scrollTrigger:{trigger:'.contact-banner', start:'top 85%'}});
     }
     /* Gentle pointer parallax on hero shapes (desktop only) */
     if(FINE){
