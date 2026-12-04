@@ -728,7 +728,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
       <div class="card reveal" style="padding:32px">
         <h3 id="contactFormTitle" style="font-size:1.15rem;margin-bottom:6px">Send a project brief</h3>
         <p style="color:var(--muted);font-size:.94rem;margin:0 0 20px">Fill this in and hit send — your message is delivered straight to my inbox, right here on this page. No apps to open, no copy-pasting.</p>
-        <form id="briefForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <form id="briefForm" action="https://formsubmit.co/hossainmdanwar77@gmail.com" method="POST" novalidate>
           <input type="hidden" name="access_key" id="wfKey" value="">
           <input type="hidden" name="subject" id="wfSubject" value="New Project Brief — from portfolio website">
           <input type="hidden" name="from_name" value="Portfolio Website">
@@ -1180,22 +1180,14 @@ form.addEventListener('submit', function(ev){
   lastBrief = 'NEW PROJECT BRIEF — for Md. Anwar Hossain\n----------------------------------\nName: '+name+'\nEmail: '+email+'\nService Required: '+service+'\n\nProject Details:\n'+details;
   document.getElementById('formOk').classList.remove('show');
   document.getElementById('formFallback').classList.remove('show');
-  if(!SITE.web3formsKey){
-    setStatus('', '');
-    document.getElementById('formStatus').classList.remove('show');
-    showFallback(lastBrief);
-    return;
-  }
-  document.getElementById('wfKey').value = SITE.web3formsKey;
-  document.getElementById('wfSubject').value = 'New Project Brief — ' + service;
   var btn = document.getElementById('sendBtn'), btnText = document.getElementById('sendBtnText');
   btn.disabled = true; btnText.textContent = 'Sending…';
   setStatus('sending', 'Sending your message…');
-  fetch('https://api.web3forms.com/submit', { method:'POST', body: new FormData(form) })
+  fetch('https://formsubmit.co/ajax/' + SITE.email, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify({ name:name, email:email, service:service, details:details, _subject:'New Project Brief — ' + service, _template:'table' }) })
     .then(function(r){ return r.json(); })
     .then(function(data){
       btn.disabled = false; btnText.textContent = 'Send Message';
-      if(data && data.success){
+      if(data && (data.success === true || data.success === 'true')){
         document.getElementById('formStatus').classList.remove('show');
         document.getElementById('waSend').href = SITE.whatsapp + '?text=' + encodeURIComponent('Hi Anwar, I just sent a project brief through your website (' + service + '). My name is ' + name + '.');
         var okBox = document.getElementById('formOk');
