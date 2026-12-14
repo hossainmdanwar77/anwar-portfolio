@@ -1453,5 +1453,89 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 })();
 </script>
+<!-- Smart FAQ chat assistant (free, rule-based, no API) -->
+<style>
+#faqChatBtn{position:fixed;right:18px;bottom:18px;z-index:95;display:flex;align-items:center;gap:9px;background:linear-gradient(135deg,#2563EB,#0891B2);color:#fff;border:1px solid rgba(34,211,238,.55);border-radius:999px;padding:12px 18px;font:600 14px/1.2 inherit;cursor:pointer;box-shadow:0 12px 32px rgba(37,99,235,.45)}
+#faqChatBtn:hover{filter:brightness(1.1)}
+#faqChatBtn .dot{width:9px;height:9px;border-radius:50%;background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+#faqChatPanel{position:fixed;right:18px;bottom:78px;z-index:96;width:min(360px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 110px));display:none;flex-direction:column;background:#0B1428;border:1px solid rgba(34,211,238,.35);border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55);color:#F8FAFC}
+#faqChatPanel.open{display:flex}
+.faq-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(135deg,#111C32,#0B2A4A);border-bottom:1px solid rgba(255,255,255,.08)}
+.faq-head strong{font-size:15px;display:block}
+.faq-head small{color:#9FB3C8;font-size:12px}
+.faq-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2563EB,#22D3EE);display:grid;place-items:center;font-weight:800;color:#fff;flex:none}
+#faqClose{margin-left:auto;background:none;border:0;color:#cbd5e1;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+#faqMsgs{padding:14px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.55}
+.faq-msg{max-width:88%;padding:10px 13px;border-radius:14px;white-space:pre-line;word-wrap:break-word}
+.faq-bot{background:#111C32;border:1px solid rgba(255,255,255,.07);border-bottom-left-radius:4px;align-self:flex-start}
+.faq-user{background:#2563EB;color:#fff;border-bottom-right-radius:4px;align-self:flex-end}
+.faq-msg a{color:#22D3EE;font-weight:600}
+.faq-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px}
+.faq-quick button{background:rgba(37,99,235,.16);color:#BFDBFE;border:1px solid rgba(34,211,238,.4);border-radius:999px;padding:7px 12px;font:600 12.5px inherit;cursor:pointer}
+.faq-quick button:hover{background:rgba(37,99,235,.35)}
+.faq-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(255,255,255,.08);background:#0B1428}
+#faqInput{flex:1;background:#111C32;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#F8FAFC;padding:10px 12px;font:14px inherit;min-width:0}
+#faqInput:focus{outline:2px solid #22D3EE;outline-offset:1px}
+.faq-send{background:linear-gradient(135deg,#2563EB,#0891B2);color:#fff;border:0;border-radius:10px;padding:10px 16px;font:700 14px inherit;cursor:pointer}
+@media (max-width:520px){#faqChatBtn{right:12px;bottom:12px;padding:11px 15px}#faqChatPanel{right:12px;bottom:70px}}
+@media (prefers-reduced-motion:reduce){#faqChatBtn,#faqChatPanel{transition:none!important;animation:none!important}}
+</style>
+<button id="faqChatBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="faqChatPanel"><span class="dot" aria-hidden="true"></span>💬 Ask about my services</button>
+<section id="faqChatPanel" role="dialog" aria-modal="false" aria-label="Chat with Anwar's assistant">
+  <div class="faq-head"><span class="faq-avatar" aria-hidden="true">A</span><div><strong>Anwar's Assistant</strong><small>Instant answers · usually replies fast on WhatsApp</small></div><button id="faqClose" type="button" aria-label="Close chat">×</button></div>
+  <div id="faqMsgs" aria-live="polite"></div>
+  <div class="faq-quick" id="faqQuick"></div>
+  <form class="faq-form" id="faqForm"><input id="faqInput" type="text" placeholder="Ask about prices, Messenger, stores…" aria-label="Type your question" autocomplete="off"><button class="faq-send" type="submit">Send</button></form>
+</section>
+<script>
+(function(){
+  var WA='https://wa.me/8801737125826?text='+encodeURIComponent('Hi Anwar, I visited your portfolio and I have a question about your services.');
+  var btn=document.getElementById('faqChatBtn'),panel=document.getElementById('faqChatPanel'),
+      msgs=document.getElementById('faqMsgs'),quick=document.getElementById('faqQuick'),
+      form=document.getElementById('faqForm'),input=document.getElementById('faqInput'),greeted=false;
+  function add(text,who){
+    var d=document.createElement('div');d.className='faq-msg '+(who==='user'?'faq-user':'faq-bot');
+    d.innerHTML=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  }
+  var ANSWERS=[
+    {k:['price','cost','much','charge','package','rate','$'],a:'Here are Anwar\u2019s starting packages:\n\n🤖 AI Automation\n• Starter $80 — Facebook Messenger AI auto-reply\n• Standard $120 — Messenger + WhatsApp auto-reply\n• Advanced $180 — AI agent + store automation\n\n🛒 WordPress / WooCommerce store — starting at $100 (final price depends on scope)\n\nWant an exact quote for your business? <a href="'+WA+'" target="_blank" rel="noopener">Message Anwar on WhatsApp</a> — free quote, no obligation.'},
+    {k:['messenger','facebook','fb ','meta'],a:'Anwar sets up a Facebook Messenger AI auto-reply with n8n that answers common questions instantly, day and night — prices, delivery, opening hours — in text, voice and even image-based enquiries. When a question needs a human, it hands over with the customer\u2019s details already collected.\n\nStarter package is $80. See the real workflow in the Work section above, or <a href="'+WA+'" target="_blank" rel="noopener">ask on WhatsApp</a>.'},
+    {k:['whatsapp'],a:'Yes — Anwar builds WhatsApp AI assistants that answer customer questions and take enquiries 24/7. Messenger + WhatsApp together is the Standard package at $120.\n\n<a href="'+WA+'" target="_blank" rel="noopener">Chat with Anwar on WhatsApp</a> to discuss your business.'},
+    {k:['woocommerce','wordpress','store','shop','ecommerce','e-commerce','website','site'],a:'Anwar builds and fixes WordPress/WooCommerce stores that are easy to browse and buy from — clear categories, simple search, working cart and checkout, payment and shipping set up correctly. He also fixes existing store problems like add-to-cart errors and checkout issues.\n\nStores start at $100. There is a live WooCommerce store example in the Work section. <a href="'+WA+'" target="_blank" rel="noopener">Get a free quote on WhatsApp</a>.'},
+    {k:['long','time','days','deliver','fast','when'],a:'A Messenger auto-reply setup typically takes a few days. A full store timeline depends on scope — number of products, payment/shipping setup and design.\n\nTell Anwar what you need on <a href="'+WA+'" target="_blank" rel="noopener">WhatsApp</a> and he will give you an exact timeline and quote.'},
+    {k:['n8n','workflow','automation','agent','chatbot','voice','elevenlabs','api'],a:'Anwar\u2019s AI automation work includes n8n workflows, AI agents and chatbots, Messenger/WhatsApp automation, voice agents and API integrations — for example a clinic assistant answering on WhatsApp and Messenger, and Google Sheets to Gmail automation.\n\nPackages start at $80. <a href="'+WA+'" target="_blank" rel="noopener">Describe your process on WhatsApp</a> and he will tell you honestly what can be automated.'},
+    {k:['example','work','portfolio','demo','proof','sample'],a:'Real examples are in the Work section of this page — tap "View Details" on any project to see actual workflow screenshots and a live WooCommerce store. There are also two articles in the footer about Messenger auto-reply and WhatsApp automation.'},
+    {k:['contact','whatsapp','email','talk','call','human','quote','hire','start','order','buy'],a:'You can reach Anwar directly:\n\n📱 WhatsApp: <a href="'+WA+'" target="_blank" rel="noopener">+880 1737-125826</a>\n✉️ Email: <a href="mailto:hossainmdanwar77@gmail.com">hossainmdanwar77@gmail.com</a>\n\nOr use the contact form at the bottom of this page. Free quote, no obligation.'},
+    {k:['hello','hi','hey','salam'],a:'Hello! 👋 I can answer questions about Anwar\u2019s services and prices. Try asking about Messenger automation, a WooCommerce store, or tap a button below.'},
+    {k:['thank','thanks'],a:'You\u2019re welcome! If you\u2019d like a free quote for your business, <a href="'+WA+'" target="_blank" rel="noopener">message Anwar on WhatsApp</a>.'}
+  ];
+  function answer(q){
+    var s=' '+q.toLowerCase()+' ';
+    for(var i=0;i<ANSWERS.length;i++){
+      for(var j=0;j<ANSWERS[i].k.length;j++){ if(s.indexOf(ANSWERS[i].k[j])>-1) return ANSWERS[i].a; }
+    }
+    return 'Good question — that one is best answered by Anwar himself so you get an exact reply.\n\n📱 <a href="'+WA+'" target="_blank" rel="noopener">Ask on WhatsApp</a> or email <a href="mailto:hossainmdanwar77@gmail.com">hossainmdanwar77@gmail.com</a>. Meanwhile, I can help with prices, Messenger/WhatsApp automation, or WooCommerce stores.';
+  }
+  var QUICK=['Prices?','Messenger automation','WooCommerce store','How long does it take?','Talk on WhatsApp'];
+  QUICK.forEach(function(label){
+    var b=document.createElement('button');b.type='button';b.textContent=label;
+    b.addEventListener('click',function(){add(label,'user');setTimeout(function(){add(answer(label),'bot');},250);});
+    quick.appendChild(b);
+  });
+  function toggle(open){
+    panel.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');
+    if(open&&!greeted){greeted=true;add('Hi! 👋 I\u2019m Anwar\u2019s assistant. Ask me about Messenger/WhatsApp automation, WooCommerce stores, or prices — or tap a button below.','bot');}
+    if(open) input.focus();
+  }
+  btn.addEventListener('click',function(){toggle(!panel.classList.contains('open'));});
+  document.getElementById('faqClose').addEventListener('click',function(){toggle(false);btn.focus();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&panel.classList.contains('open'))toggle(false);});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();var q=input.value.trim();if(!q)return;
+    add(q.replace(/</g,'&lt;'),'user');input.value='';
+    setTimeout(function(){add(answer(q),'bot');},300);
+  });
+})();
+</script>
 </body>
 </html>
