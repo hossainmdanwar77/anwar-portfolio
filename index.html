@@ -1509,8 +1509,18 @@ document.getElementById('year').textContent = new Date().getFullYear();
     {k:['hello','hi','hey','salam'],a:'Hello! 👋 I can answer questions about Anwar\u2019s services and prices. Try asking about Messenger automation, a WooCommerce store, or tap a button below.'},
     {k:['thank','thanks'],a:'You\u2019re welcome! If you\u2019d like a free quote for your business, <a href="'+WA+'" target="_blank" rel="noopener">message Anwar on WhatsApp</a>.'}
   ];
+  var HOW_WA='Here is how Anwar sets up WhatsApp / Messenger automation:\n\n1️⃣ He first learns your business — your products, prices, delivery, opening hours and the questions customers ask most.\n2️⃣ Your WhatsApp and/or Facebook Messenger is connected to the automation.\n3️⃣ He builds an n8n workflow with an AI agent trained on your business information, so it answers in text, voice and even image-based enquiries.\n4️⃣ It is tested with real customer questions and adjusted until the replies are correct.\n5️⃣ It goes live 24/7 — and when a question needs a human, the chat is handed over to you with the customer\u2019s details already collected.\n\nStandard package (Messenger + WhatsApp) is $120, Advanced AI agent is $180. Want this for your business? <a href="'+WA+'" target="_blank" rel="noopener">Message Anwar on WhatsApp: +8801737125826</a>.';
+  var HOW_WP='Here is how Anwar creates a WordPress / WooCommerce website:\n\n1️⃣ First, you discuss your products, goals and how customers should buy.\n2️⃣ He designs a clean layout that is easy to browse on mobile and desktop.\n3️⃣ Products and categories are added with clear prices and search, so customers find items fast.\n4️⃣ Payment and shipping are set up correctly for your business.\n5️⃣ Cart and checkout are tested carefully, including on mobile, so orders work without errors.\n6️⃣ The store is launched and handed over to you, ready to take orders while you are offline.\n\nStores start at $100 (final price depends on scope). <a href="'+WA+'" target="_blank" rel="noopener">Get a free quote on WhatsApp: +8801737125826</a>.';
+  var HOW_GENERIC='Here is how Anwar works, step by step:\n\n🤖 For automation: he learns your common customer questions, connects Messenger/WhatsApp, builds an n8n + AI agent with your business information, tests it with real questions, then it answers customers 24/7 with human handover when needed. Packages: $80 / $120 / $180.\n\n🛒 For a WordPress/WooCommerce store: you discuss products and goals, he designs the layout, adds products and categories, sets up payment and shipping, tests cart/checkout on mobile, then launches and hands it over. Stores start at $100.\n\nTell Anwar what your business needs on <a href="'+WA+'" target="_blank" rel="noopener">WhatsApp: +8801737125826</a> — free quote, no obligation.';
   function answer(q){
     var s=' '+q.toLowerCase()+' ';
+    var howIntent=/(how|process|steps|step by step|set ?up|setup|create|build|made|make|works|working|procedure)/.test(s)
+      && s.indexOf('how long')===-1 && s.indexOf('how much')===-1 && s.indexOf('how many days')===-1;
+    if(howIntent){
+      if(/(whatsapp|messenger|facebook|automation|chatbot|n8n|agent)/.test(s)) return HOW_WA;
+      if(/(wordpress|woocommerce|website|web site|store|shop|e-?commerce)/.test(s)) return HOW_WP;
+      return HOW_GENERIC;
+    }
     for(var i=0;i<ANSWERS.length;i++){
       for(var j=0;j<ANSWERS[i].k.length;j++){ if(s.indexOf(ANSWERS[i].k[j])>-1) return ANSWERS[i].a; }
     }
