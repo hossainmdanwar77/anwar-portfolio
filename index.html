@@ -361,19 +361,28 @@ form input:focus,form select:focus,form textarea:focus{outline:2px solid rgba(34
 .form-status.error{background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.4);color:#FCA5A5}
 .btn[disabled]{opacity:.65;cursor:wait;transform:none}
 /* footer */
-footer{border-top:1px solid var(--line);background:#111C32;padding:70px 0 0;margin-top:20px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.1fr;gap:36px;padding-bottom:48px}
-footer h4{font-family:var(--font-d);font-size:1rem;margin:0 0 16px}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-footer ul a,footer ul li{color:var(--muted);font-size:.93rem}
-footer ul a{display:inline-flex;align-items:center;min-height:36px}
-footer ul a:hover{color:var(--cyan)}
-footer p{color:var(--muted);font-size:.93rem;max-width:300px}
-.socials{display:flex;gap:10px;margin-top:18px}
-.socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--muted);transition:.2s}
-.socials a:hover{color:var(--blue);border-color:rgba(34,211,238,.5);transform:translateY(-2px)}
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,#111C32 0%,#0B1428 100%);padding:72px 0 0;margin-top:20px}
+.foot-grid{display:grid;grid-template-columns:1.55fr .85fr 1.15fr 1.15fr 1.3fr;gap:40px 36px;padding-bottom:52px;align-items:start}
+.foot-brand p{color:var(--muted);font-size:.93rem;line-height:1.65;max-width:290px;margin:18px 0 0}
+.foot-avail{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:7px 13px;border:1px solid rgba(34,211,238,.35);border-radius:999px;background:rgba(34,211,238,.07);color:var(--txt);font-size:.82rem;font-weight:600}
+.foot-avail i{width:8px;height:8px;border-radius:50%;background:#22C55E;flex:none}
+footer h4{font-family:var(--font-d);font-size:.82rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--txt);margin:4px 0 18px;padding-bottom:12px;border-bottom:1px solid var(--line);position:relative}
+footer h4::after{content:"";position:absolute;left:0;bottom:-1px;width:34px;height:2px;border-radius:2px;background:var(--grad)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+footer ul a,footer ul li{color:var(--muted);font-size:.92rem;line-height:1.5}
+footer ul a{display:flex;align-items:center;min-height:34px;transition:color .2s,transform .2s}
+footer ul a:hover{color:var(--cyan);transform:translateX(3px)}
+.foot-contact li{padding:5px 0}
+.foot-contact a{display:inline;min-height:0;color:var(--txt);font-weight:600;word-break:break-word}
+.foot-contact a:hover{transform:none}
+.foot-contact .foot-label{display:block;color:var(--muted2);font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:1px}
+.foot-cta{margin-top:20px}
+.socials{display:flex;gap:10px;margin-top:22px}
+.socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:rgba(248,250,252,.04);display:grid;place-items:center;color:var(--muted);transition:.2s}
+.socials a:hover{color:var(--cyan);border-color:rgba(34,211,238,.55);background:rgba(34,211,238,.08);transform:translateY(-2px)}
 .socials svg{width:19px;height:19px}
-.copy{border-top:1px solid rgba(248,250,252,.10);padding:20px 0;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted2);font-size:.87rem}
+.copy{border-top:1px solid rgba(248,250,252,.10);padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap;color:var(--muted2);font-size:.87rem}
+.copy .copy-tag{letter-spacing:.04em}
 /* reveal */
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -383,7 +392,9 @@ footer p{color:var(--muted);font-size:.93rem;max-width:300px}
 }
 @media(max-width:1020px){
   .g4{grid-template-columns:repeat(2,1fr)} .process{grid-template-columns:repeat(3,1fr)}
-  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid{grid-template-columns:1fr 1fr 1fr;gap:40px 32px}
+  .foot-brand{grid-column:1/-1}
+  .foot-brand p{max-width:460px}
 }
 @media(max-width:860px){
   section{padding:70px 0}
@@ -400,7 +411,10 @@ footer p{color:var(--muted);font-size:.93rem;max-width:300px}
 }
 @media(max-width:560px){
   .g4{grid-template-columns:1fr}.process{grid-template-columns:1fr}
-  .foot-grid{grid-template-columns:1fr}
+  footer{padding-top:56px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px 24px;padding-bottom:40px}
+  .foot-contact-col{grid-column:1/-1}
+  .copy{flex-direction:column;align-items:flex-start}
   .hero-cta .btn{width:100%}
   .wrap{width:calc(100% - 32px)}
 }
@@ -863,9 +877,10 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
 <footer>
   <div class="wrap">
     <div class="foot-grid">
-      <div>
+      <div class="foot-brand">
         <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true">AH</span><span>Anwar Hossain<small>AI Automation · WordPress</small></span></a>
-        <p style="margin-top:16px">AI Automation Specialist &amp; WordPress Developer helping businesses automate smarter and sell online with confidence.</p>
+        <p>AI Automation Specialist &amp; WordPress Developer helping businesses automate smarter and sell online with confidence.</p>
+        <span class="foot-avail"><i aria-hidden="true"></i>Available worldwide — remote</span>
         <div class="socials">
           <a href="https://www.instagram.com/md.anwar8002/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
           <a href="#contact" aria-label="Facebook — ask via contact form"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l-.5 3.5H14V22h-3.8v-9.5H7.5V9h2.7V6.8C10.2 3.9 12 2 15.4 2H18v3.4h-1.9c-1.5 0-2.1.7-2.1 2V9z"/></svg></a>
@@ -874,44 +889,57 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
         </div>
       </div>
       <nav aria-label="Quick navigation">
-        <h4>Quick Navigation</h4>
+        <h4>Explore</h4>
         <ul>
-          <li><a href="#home">Home</a></li><li><a href="#services">Services</a></li>
-          <li><a href="#portfolio">Portfolio</a></li><li><a href="#about">About</a></li>
-          <li><a href="#process">Work Process</a></li><li><a href="#contact">Contact</a></li>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#portfolio">Portfolio</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#process">Work Process</a></li>
+          <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
-      <nav aria-label="Services">
+      <nav aria-label="AI services">
         <h4>AI Services</h4>
         <ul>
-          <li><a href="#services">n8n Workflow Automation</a></li><li><a href="#services">AI Support &amp; Sales Agents</a></li>
-          <li><a href="#services">Messenger &amp; WhatsApp Automation</a></li><li><a href="#services">Lead Gen &amp; Email Outreach</a></li>
-          <li><a href="#services">AI Chatbot Integration</a></li><li><a href="#services">Business Process Automation</a></li>
-        </ul>
-        <h4 style="margin-top:22px">WordPress Services</h4>
-        <ul>
-          <li><a href="#wordpress">WordPress Design</a></li><li><a href="#wordpress">WooCommerce Stores</a></li>
-          <li><a href="#wordpress">Elementor Design</a></li><li><a href="#wordpress">Speed Optimization</a></li>
+          <li><a href="#services">n8n Workflow Automation</a></li>
+          <li><a href="#services">AI Support &amp; Sales Agents</a></li>
+          <li><a href="#services">Messenger &amp; WhatsApp Automation</a></li>
+          <li><a href="#services">Lead Gen &amp; Email Outreach</a></li>
+          <li><a href="#services">AI Chatbot Integration</a></li>
+          <li><a href="#services">Business Process Automation</a></li>
         </ul>
       </nav>
-      <div>
-        <h4>Contact &amp; Socials</h4>
+      <nav aria-label="WordPress services and articles">
+        <h4>WordPress Services</h4>
         <ul>
-          <li>Available worldwide — remote</li>
-          <li>USA · UK · Canada · Australia · Bangladesh</li>
-          <li><a href="mailto:hossainmdanwar77@gmail.com">Email: hossainmdanwar77@gmail.com</a></li>
-          <li><a href="https://wa.me/8801737125826" target="_blank" rel="noopener">WhatsApp: +880 1737-125826</a></li>
-          <li><a href="https://www.linkedin.com/in/anwar-hossain-839347276/" target="_blank" rel="noopener">LinkedIn: Connect with me</a></li>
-          <li><a href="https://www.instagram.com/md.anwar8002/" target="_blank" rel="noopener">Instagram: @md.anwar8002</a></li>
-          <li><a href="/facebook-messenger-auto-reply/">Article: Facebook Messenger Auto-Reply</a></li>
-          <li><a href="/whatsapp-automation-for-online-stores/">Article: WhatsApp Automation for Online Stores</a></li>
+          <li><a href="#wordpress">WordPress Design</a></li>
+          <li><a href="#wordpress">WooCommerce Stores</a></li>
+          <li><a href="#wordpress">Elementor Design</a></li>
+          <li><a href="#wordpress">Speed Optimization</a></li>
         </ul>
-        <a href="#contact" class="btn btn-primary btn-sm" style="margin-top:18px">Start a Project</a>
+        <h4 style="margin-top:28px">Articles</h4>
+        <ul>
+          <li><a href="/facebook-messenger-auto-reply/">Facebook Messenger Auto-Reply</a></li>
+          <li><a href="/whatsapp-automation-for-online-stores/">WhatsApp Automation for Online Stores</a></li>
+        </ul>
+      </nav>
+      <div class="foot-contact-col">
+        <h4>Contact &amp; Socials</h4>
+        <ul class="foot-contact">
+          <li><span class="foot-label">Email</span><a href="mailto:hossainmdanwar77@gmail.com">hossainmdanwar77@gmail.com</a></li>
+          <li><span class="foot-label">WhatsApp</span><a href="https://wa.me/8801737125826" target="_blank" rel="noopener">+880 1737-125826</a></li>
+          <li><span class="foot-label">LinkedIn</span><a href="https://www.linkedin.com/in/anwar-hossain-839347276/" target="_blank" rel="noopener">Connect with me</a></li>
+          <li><span class="foot-label">Instagram</span><a href="https://www.instagram.com/md.anwar8002/" target="_blank" rel="noopener">@md.anwar8002</a></li>
+          <li><span class="foot-label">Working with</span>USA · UK · Canada · Australia · Bangladesh</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary btn-sm foot-cta">Start a Project</a>
       </div>
     </div>
     <div class="copy">
       <span>© <span id="year">2026</span> Md. Anwar Hossain. All rights reserved.</span>
-      <span>AI Automation · WordPress · WooCommerce</span>
+      <span class="copy-tag">AI Automation · WordPress · WooCommerce</span>
     </div>
   </div>
 </footer>
