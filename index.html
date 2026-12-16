@@ -1611,5 +1611,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
   });
 })();
 </script>
+<script>
+(function(){function ev(n){if(typeof gtag==='function')gtag('event',n,{event_category:'demo'});}
+var b=document.getElementById('faqChatBtn');if(b)b.addEventListener('click',function(){ev('demo_chat_open');});
+var f=document.getElementById('faqForm');if(f)f.addEventListener('submit',function(){ev('demo_chat_message');});
+var m=document.getElementById('faqMic');if(m)m.addEventListener('click',function(){ev('demo_voice_use');});
+document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){a.addEventListener('click',function(){ev('whatsapp_click');});});
+})();
+</script>
 </body>
 </html>
