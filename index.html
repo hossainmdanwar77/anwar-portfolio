@@ -940,6 +940,56 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
 </div>
 
 <!-- FOOTER -->
+
+<!-- Animated booking calendar -->
+<section id="booking-calendar" style="padding:70px 0 10px">
+<div class="wrap" style="max-width:760px;margin:0 auto;text-align:center;padding:0 20px">
+<h2 style="font-family:var(--font-d);font-size:clamp(1.5rem,3.5vw,2.1rem);margin:0 0 10px">Book a Free Consultation</h2>
+<p style="color:var(--muted);margin:0 0 28px">Pick a day that suits you — I reply on WhatsApp within a few hours, 7 days a week.</p>
+<div id="cal-card" style="background:linear-gradient(180deg,#13203C,#0D1830);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:calFloat 5s ease-in-out infinite">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+<button id="cal-prev" aria-label="Previous month" style="background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1.1rem">&#8249;</button>
+<div id="cal-title" style="font-family:var(--font-d);font-weight:700;font-size:1.15rem"></div>
+<button id="cal-next" aria-label="Next month" style="background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1.1rem">&#8250;</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;color:var(--muted);font-size:.78rem;letter-spacing:.08em;margin-bottom:8px"><span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span></div>
+<div id="cal-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
+<div id="cal-picked" style="margin-top:18px;color:var(--muted);min-height:24px"></div>
+<a id="cal-book" href="https://wa.me/8801737125826?text=Hello%20Anwar%2C%20I%20would%20like%20a%20free%20consultation." target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;padding:13px 30px;border-radius:12px;background:var(--grad);color:#fff;font-weight:700;text-decoration:none;animation:calPulse 2.4s ease-in-out infinite">Book on WhatsApp</a>
+</div>
+</div>
+<style>
+@keyframes calFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes calPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.45)}50%{box-shadow:0 0 0 14px rgba(56,189,248,0)}}
+@keyframes calPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.cal-day{padding:11px 0;border-radius:11px;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;font-size:.95rem;animation:calPop .35s both;transition:all .18s}
+.cal-day:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px)}
+.cal-day:disabled{opacity:.25;cursor:default}
+.cal-today{border-color:var(--cyan)!important;color:var(--cyan);font-weight:700}
+.cal-sel{background:var(--grad)!important;color:#fff!important;font-weight:700;transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){#cal-card,#cal-book,.cal-day{animation:none}}
+</style>
+<script>
+(function(){var now=new Date(),view=new Date(now.getFullYear(),now.getMonth(),1),sel=null;
+var grid=document.getElementById('cal-grid'),title=document.getElementById('cal-title'),picked=document.getElementById('cal-picked'),book=document.getElementById('cal-book');
+var months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function render(){title.textContent=months[view.getMonth()]+' '+view.getFullYear();grid.innerHTML='';
+var first=new Date(view.getFullYear(),view.getMonth(),1).getDay(),days=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+for(var i=0;i<first;i++)grid.appendChild(document.createElement('span'));
+for(var d=1;d<=days;d++){(function(d){var b=document.createElement('button');b.className='cal-day';b.textContent=d;b.style.animationDelay=(d*18)+'ms';
+var dt=new Date(view.getFullYear(),view.getMonth(),d),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+if(dt<today)b.disabled=true;if(dt.getTime()===today.getTime())b.classList.add('cal-today');
+if(sel&&dt.getTime()===sel.getTime())b.classList.add('cal-sel');
+b.onclick=function(){sel=dt;var s=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+picked.innerHTML='You picked <b style="color:var(--cyan)">'+s+'</b> — tap the button to confirm on WhatsApp.';
+book.href='https://wa.me/8801737125826?text='+encodeURIComponent('Hello Anwar, I would like a free consultation on '+s+'.');render();};
+grid.appendChild(b);})(d);}}
+document.getElementById('cal-prev').onclick=function(){view=new Date(view.getFullYear(),view.getMonth()-1,1);render();};
+document.getElementById('cal-next').onclick=function(){view=new Date(view.getFullYear(),view.getMonth()+1,1);render();};
+render();})();
+</script>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="foot-grid">
@@ -990,6 +1040,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
           <li><a href="/facebook-messenger-auto-reply/">Facebook Messenger Auto-Reply</a></li>
           <li><a href="/whatsapp-automation-for-online-stores/">WhatsApp Automation for Online Stores</a></li>
           <li><a href="/woocommerce-store-cost/">How Much Does a WooCommerce Store Cost?</a></li>
+          <li><a href="/ai-receptionist-for-small-business/">AI Receptionist for Small Businesses</a></li>
         </ul>
       </nav>
       <div class="foot-contact-col">
