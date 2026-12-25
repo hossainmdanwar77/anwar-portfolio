@@ -946,10 +946,10 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
 <div class="wrap" style="max-width:760px;margin:0 auto;text-align:center;padding:0 20px">
 <h2 style="font-family:var(--font-d);font-size:clamp(1.5rem,3.5vw,2.1rem);margin:0 0 10px">Book a Free Consultation</h2>
 <p style="color:var(--muted);margin:0 0 28px">Pick a day that suits you — I reply on WhatsApp within a few hours, 7 days a week.</p>
-<div style="position:relative;max-width:560px;margin:0 auto">
+<div style="position:relative;max-width:420px;margin:0 auto">
 <div aria-hidden="true" style="position:absolute;inset:-26px;border-radius:50%;pointer-events:none;animation:calSpin 14s linear infinite;background:conic-gradient(from 0deg,transparent 0 70%,rgba(56,189,248,.85) 82%,rgba(168,85,247,.85) 92%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px))"></div>
 <div aria-hidden="true" style="position:absolute;inset:-44px;border-radius:50%;pointer-events:none;animation:calSpinRev 22s linear infinite;background:conic-gradient(from 180deg,transparent 0 75%,rgba(45,212,191,.6) 88%,transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px))"></div>
-<div id="cal-card" style="position:relative;background:linear-gradient(180deg,#13203C,#0D1830);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:calFloat 5s ease-in-out infinite">
+<div id="cal-card" style="position:relative;background:linear-gradient(180deg,#13203C,#0D1830);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.45);animation:calFloat 5s ease-in-out infinite">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
 <button id="cal-prev" aria-label="Previous month" style="background:none;border:1px solid var(--line);color:var(--txt);border-radius:10px;width:38px;height:38px;cursor:pointer;font-size:1.1rem">&#8249;</button>
 <div id="cal-title" style="font-family:var(--font-d);font-weight:700;font-size:1.15rem"></div>
@@ -967,7 +967,7 @@ header.scrolled{box-shadow:0 10px 30px rgba(0,0,0,.08)}
 @keyframes calFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes calPulse{0%,100%{box-shadow:0 0 0 0 rgba(56,189,248,.45)}50%{box-shadow:0 0 0 14px rgba(56,189,248,0)}}
 @keyframes calPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
-.cal-day{padding:11px 0;border-radius:11px;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;font-size:.95rem;animation:calPop .35s both;transition:all .18s}
+.cal-day{padding:8px 0;border-radius:11px;border:1px solid transparent;background:rgba(255,255,255,.03);color:var(--txt);cursor:pointer;font-size:.95rem;animation:calPop .35s both;transition:all .18s}
 .cal-day:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-2px)}
 .cal-day:disabled{opacity:.25;cursor:default}
 .cal-today{border-color:var(--cyan)!important;color:var(--cyan);font-weight:700}
